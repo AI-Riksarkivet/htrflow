@@ -45,10 +45,10 @@
                 {%- set bbox = region.polygon.bbox %}
                 {%- set region_hpos = bbox.xmin %}
                 {%- set region_vpos = bbox.ymin %}
-                <TextBlock ID="block_{{ region_index }}" HPOS="{{ region_hpos }}" VPOS="{{ region_vpos }}" HEIGHT="{{ bbox.height }}" WIDTH="{{ bbox.width  }}" CS="false">
+                <TextBlock ID="block_{{ region_index }}" HPOS="{{ region_hpos }}" VPOS="{{ region_vpos }}" HEIGHT="{{ bbox.height }}" WIDTH="{{ bbox.width  }}" CS="false">                    
                     {%- if region.polygon.points | length != 4 %}
                     <Shape>
-                        <Polygon POINTS="{{ region.polygon.move((hpos, vpos)) }}"/>
+                        <Polygon POINTS="{{ region.polygon }}"/>
                     </Shape>
                     {%- endif %}
                     {%- for line in region.regions %}
@@ -59,7 +59,7 @@
                     <TextLine ID="block{{ region_index }}_line{{ line_index }}"  HPOS="{{ region_hpos + bbox.xmin }}" VPOS="{{ region_vpos + bbox.ymin }}" HEIGHT="{{ bbox.height }}" WIDTH="{{ bbox.width }}">
                         {%- if line.polygon.points | length != 4 %}
                         <Shape>
-                            <Polygon POINTS="{{ line.polygon.move((hpos, vpos)) }}"/>
+                            <Polygon POINTS="{{ line.polygon.move((region_hpos, region_vpos)) }}"/>
                         </Shape>
                         {%- endif %}
                         {%- if line.regions -%}

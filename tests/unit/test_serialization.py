@@ -4,7 +4,7 @@ import pytest
 
 from htrflow.document import Document, Region, Text
 from htrflow.serialization import AltoXML, PageXML, Serializer
-from htrflow.utils.geometry import Bbox
+from htrflow.utils.geometry import Bbox, Polygon, polygon_string_to_polygon
 
 
 @pytest.fixture
@@ -16,11 +16,9 @@ def alto_namespace():
 def document():
     demo_image = "examples/images/pages/A0068699_00021.jpg"
     document = Document(demo_image)
-    hpos = vpos = 100
-    height = width = 100
 
-    region_polygon = Bbox(0, 0, width, height).move((hpos, vpos)).polygon()
-    line_bbox = Bbox(0, 0, int(width * 0.5), int(height * 0.5))
+    region_polygon = Polygon([(10, 10), (500, 15), (1000, 10), (1000, 1000), (10, 1000)])
+    line_polygon = Polygon([(0, 0), (50, 1), (100, 0), (100, 100), (0, 100)])
 
     # Define structure of testing document
     n_lines = 10
@@ -30,7 +28,7 @@ def document():
             polygon=region_polygon,
             regions=[
                 Region(
-                    polygon=line_bbox.move((i, i)).polygon(),
+                    polygon=line_polygon.move((i, i)),
                     transcription=[Text(f"transcription of line {i} of region {j}")],
                 )
                 for i in range(n_lines)
@@ -141,7 +139,7 @@ def test_alto_correct_image_info(document: Document, alto_namespace: dict):
     assert width == document.image.width
 
 
-def test_alto_nested_coordinates(document: Document, alto_namespace: dict):
+def test_alto_nested_coordinates_bboxes(document: Document, alto_namespace: dict):
     serializer = AltoXML()
     doc = serializer.serialize(document)
     doc = ET.fromstring(doc)
@@ -150,12 +148,36 @@ def test_alto_nested_coordinates(document: Document, alto_namespace: dict):
         hpos = int(block.attrib.get("HPOS"))
         vpos = int(block.attrib.get("VPOS"))
 
+        # The dummy document is constructed such that each line has an +1
+        # x, y offset so we can use enumerate() to get their expected positions
         for i, line in enumerate(block.findall("./TextLine", alto_namespace)):
             assert hpos + i == int(line.attrib.get("HPOS"))
             assert vpos + i == int(line.attrib.get("VPOS"))
 
 
-def test_alto_nested_coordinates_wordlevel(document_wordlevel: Document, alto_namespace: dict):
+def test_alto_nested_coordinates_polygons(document: Document, alto_namespace: dict):
+    serializer = AltoXML()
+    doc = serializer.serialize(document)
+    doc = ET.fromstring(doc)
+
+    blocks = doc.findall(".//TextLine", alto_namespace) + doc.findall(".//TextBlock", alto_namespace)
+    assert len(blocks)
+
+    for block in blocks:
+        hpos = int(block.attrib.get("HPOS"))
+        vpos = int(block.attrib.get("VPOS"))
+        width = int(block.attrib.get("WIDTH"))
+        height = int(block.attrib.get("HEIGHT"))
+
+        polygon = block.find("./Shape/Polygon", alto_namespace).get("POINTS")
+        polygon = polygon_string_to_polygon(polygon)
+
+        for x, y in polygon:
+            assert hpos <= x <= hpos + width
+            assert vpos <= y <= vpos + height
+
+
+def test_alto_nested_coordinates_bboxes_wordlevel(document_wordlevel: Document, alto_namespace: dict):
     serializer = AltoXML()
     doc = serializer.serialize(document_wordlevel)
     doc = ET.fromstring(doc)
@@ -164,10 +186,13 @@ def test_alto_nested_coordinates_wordlevel(document_wordlevel: Document, alto_na
         hpos = int(block.attrib.get("HPOS"))
         vpos = int(block.attrib.get("VPOS"))
 
+        # The dummy document is constructed such that each line has an +1
+        # x, y offset so we can use enumerate() to get their expected positions
         for i, line in enumerate(block.findall("./TextLine", alto_namespace)):
             assert hpos + i == int(line.attrib.get("HPOS"))
             assert vpos + i == int(line.attrib.get("VPOS"))
 
+            # Dito for words
             for j, word in enumerate(line.findall("./String", alto_namespace)):
                 assert hpos + i + j == int(word.attrib.get("HPOS"))
                 assert vpos + i + j == int(word.attrib.get("VPOS"))
