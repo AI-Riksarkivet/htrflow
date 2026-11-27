@@ -44,7 +44,7 @@ def align_chars_to_tokens(token_ids: list[int], tokenizer: PreTrainedTokenizerBa
         token = ""
         while 1:
             token = tokenizer.decode(token_ids[i:j])
-            if token:
+            if token and token != "�":
                 break
             j += 1
 

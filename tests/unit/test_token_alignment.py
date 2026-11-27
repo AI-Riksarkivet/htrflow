@@ -17,6 +17,7 @@ templates = [
     "aSingleWord",
     "some numbers 12345 and punctuation :,.?;",
     "some {unk_token}words sprinkled {unk_token} with spe{unk_token}cial tokens {unk_token}",
+    "some words that end with a hyphenated wo¬",
 ]
 
 
