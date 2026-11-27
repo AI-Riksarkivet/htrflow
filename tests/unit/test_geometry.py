@@ -145,3 +145,15 @@ def test_polygon_array():
     points = [geometry.Point(i, i) for i in range(n_points)]
     polygon = geometry.Polygon(points)
     assert all(p1.x == p2[0] and p1.y == p2[1] for p1, p2 in zip(points, polygon.as_nparray()))
+
+
+def test_polygon_string():
+    s = "10,10 11,11 12,12"
+    polygon = geometry.Polygon([(10, 10), (11, 11), (12, 12)])
+    assert geometry.polygon_string_to_polygon(s).points == polygon.points
+
+
+def test_polygon_string_floats():
+    s = "42.24,231 123.42,23.1"
+    polygon = geometry.Polygon([(42, 231), (123, 23)])
+    assert geometry.polygon_string_to_polygon(s).points == polygon.points

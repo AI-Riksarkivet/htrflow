@@ -344,3 +344,12 @@ def polygon2mask(polygon: Polygon, shape: tuple[int, int] | None = None) -> Mask
     if len(polygon) > 0:
         mask = cv2.fillPoly(mask, [polygon.as_nparray()], color=255)
     return mask
+
+
+def polygon_string_to_polygon(polystr: str) -> Polygon:
+    """
+    Convert a polygon string (format: `x1,y1 x2,y2 x3,y3`) to a Polygon
+    """
+    points = [point.split(",") for point in polystr.split(" ")]
+    points = [(int(float(x)), int(float(y))) for x, y in points]
+    return Polygon(points)
