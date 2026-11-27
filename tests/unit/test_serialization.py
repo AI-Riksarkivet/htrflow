@@ -223,9 +223,9 @@ def test_alto_hyphenation(document_wordlevel: Document, alto_namespace: dict):
     # Check 1:1 relationship between words and SUBS_CONTENT on strings
     # tagged with HypPart1.
     hyppart1 = doc.findall(".//String[@SUBS_TYPE = 'HypPart1']", alto_namespace)
-    assert set(s.attrib.get("SUBS_CONTENT") for s in hyppart1) == set(words)
+    assert {s.attrib.get("SUBS_CONTENT") for s in hyppart1} == set(words)
 
     # Check 1:1 relationship between words and SUBS_CONTENT on strings
     # tagged with HypPart2.
     hyppart2 = doc.findall(".//String[@SUBS_TYPE = 'HypPart2']", alto_namespace)
-    assert set(s.attrib.get("SUBS_CONTENT") for s in hyppart2) == set(words)
+    assert {s.attrib.get("SUBS_CONTENT") for s in hyppart2} == set(words)
