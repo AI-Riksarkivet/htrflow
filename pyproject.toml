@@ -1,6 +1,6 @@
 [project]
 name = "htrflow"
-version = "0.2.6"
+version = "0.2.7"
 description = "htrflow is developed at Riksarkivet's AI-lab as an open-source package to simplify HTR"
 readme = "README.md"
 license = {file = "LICENSE"}
@@ -28,7 +28,6 @@ dependencies = [
     "transformers >=4.47",
     "torch >= 2.6",
     "huggingface-hub >=0.28.1",
-    "ultralytics >=8.3.74",
     "pydantic>=2.10.6",
     "quality-prediction[modeling]>=0.1.1"
 ]
@@ -56,6 +55,9 @@ dev = [
 [project.optional-dependencies]
 kraken = [
     "kraken >=7.1,<8",
+]
+ultralytics = [
+    "ultralytics >=8.3.74",
 ]
 docs = [
     "mike >=2.1.1",

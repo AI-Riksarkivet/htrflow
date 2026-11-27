@@ -1,14 +1,17 @@
 import logging
+from typing import TYPE_CHECKING
 
 import cv2
 import numpy as np
-from ultralytics import YOLO as UltralyticsYOLO
-from ultralytics.engine.results import Results
 
 from htrflow.document import NoRegionsDetected, Region
 from htrflow.models.base_model import BaseModel
 from htrflow.models.download import commit_hash_from_path, load_ultralytics
 from htrflow.utils.geometry import Bbox, Polygon
+
+
+if TYPE_CHECKING:
+    from ultralytics.engine.results import Results
 
 
 logger = logging.getLogger(__name__)
@@ -47,6 +50,13 @@ class YOLO(BaseModel):
         """
         super().__init__(**kwargs)
 
+        try:
+            from ultralytics import YOLO as UltralyticsYOLO
+        except ModuleNotFoundError as e:
+            raise ModuleNotFoundError(
+                "YOLO models require the 'ultralytics' package. Install it with `pip install ultralytics`."
+            ) from e
+
         model_file = load_ultralytics(model, revision)
         self.model = UltralyticsYOLO(model_file).to(self.device)
 
@@ -77,7 +87,7 @@ class YOLO(BaseModel):
         return [_postprocess(output, polygon_approx_level) or [NoRegionsDetected()] for output in outputs]
 
 
-def _postprocess(output: Results, polygon_approx_level: float) -> list[Region]:
+def _postprocess(output: "Results", polygon_approx_level: float) -> list[Region]:
     """
     Convert YOLO output to a list of `Region`
     """
