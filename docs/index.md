@@ -1,66 +1,21 @@
----
-# icon: octicons/archive
-hide:
-  - navigation
----
+# HTRflow
 
-<h1 class="hide-title">Htrflow</h1>
+Welcome to the documentation for HTRflow, a tool for running handwritten text recognition (HTR), optical character recognition (OCR) and other document analysis tasks.
+It is developed by the AI lab at the National Archives of Sweden.
 
-<div align="center"">
-<img src="assets/background_htrflow_2.png"/>
-</div>
+HTRflow uses a flexible [pipeline](pipeline/index.md) system that lets you customize the OCR/HTR process for different kinds of documents.
+It supports the [*Swedish Lion*](https://huggingface.co/collections/Riksarkivet/swedish-lion-htr-and-ocr-models) suite of models for historical Swedish, but you can also use your own models.
+Results can be exported as Alto XML, Page XML or JSON.
 
+To get started with HTRflow:
 
-<p align="center">
-    <img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/AI-Riksarkivet/htrflow">
-    <img alt="License" src="https://img.shields.io/github/license/AI-Riksarkivet/htrflow">
-    <a href="https://github.com/AI-Riksarkivet/htrflow/actions/workflows/tests.yml">
-        <img alt="Tests" src="https://github.com/AI-Riksarkivet/htrflow/actions/workflows/tests.yml/badge.svg">
-    </a>
-    <a href="https://github.com/AI-Riksarkivet/htrflow/actions/workflows/publish-pypi.yml">
-        <img alt="PyPI" src="https://github.com/AI-Riksarkivet/htrflow/actions/workflows/publish-pypi.yml/badge.svg">
-    </a>
-    <a href="https://github.com/AI-Riksarkivet/htrflow/actions/workflows/deploy-docs.yml">
-        <img alt="Deploy Docs" src="https://github.com/AI-Riksarkivet/htrflow/actions/workflows/deploy-docs.yml/badge.svg">
-    </a>
-</p>
+- Go to the [get started guide](get-started.md) to install HTRflow.
+- Check out the [HTRflow app](https://riksarkivet-htr-demo.hf.space/), a transcription app based on HTRflow hosted on Huggingface. *Note that the HTRflow app is a separate project. Its code and documentation can be found [here](https://github.com/AI-Riksarkivet/htrflow_app).*
 
-___
+## Contributions
 
+Please [open a pull request](https://github.com/AI-Riksarkivet/htrflow/pulls) if you have any contributions to HTRflow.
 
-## HTRflow
+## Contact
 
-<img src="assets/lab.png" width="20%" height="20%" align="right" />
-
-HTRflow is an open source tool for HTR and OCR developed by the AI lab at the National Archives of Sweden (*Riksarkivet*).
-
-## Key features
-
-- **Flexibility**: Customize the HTR/OCR process for different kinds of materials.
-- **Compatibility**: HTRflow supports all models trained by the AI lab - and more!
-- **YAML pipelines**: HTRflow YAML pipelines are easy to create, modify and share.
-- **Export**: Export results as Alto XML, Page XML, plain text or JSON.
-- **Evaluation**: Compare results from different pipelines with ground truth.
-
-<div align="center"">
-<img src="assets/pipeline.png" width="90%"/>
-</div>
-
-
-## Installation
-Install HTRflow with pip:
-```
-pip install htrflow
-```
-For more details, see the [Installation guide](getting_started/installation.md).
-
-## Getting Started
-
-<img src="assets/worker.png" width="30%" height="30%" align="right" />
-
-
-Ready to build your own pipeline for your documents? Head over to the [Quickstart guide](getting_started/quick_start.md) to get started with HTRflow.
-
-The guide will walk you through setting up your first pipeline, utilizing pre-trained models, and seamlessly running HTR/OCR tasks. With the HTRflow CLI, you can quickly set up pipelines using `pipeline.yaml` files as your "blueprints".
-
-
+If you have any issues, suggestions, or want to get in touch with us, please [open an issue](https://github.com/AI-Riksarkivet/htrflow/issues) or contact us directly at [ai@riksarkivet.se](mailto:ai@riksarkivet.se).
