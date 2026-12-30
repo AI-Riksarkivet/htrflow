@@ -1,7 +1,7 @@
 [project]
 name = "htrflow"
-version = "0.2.7"
-description = "htrflow is developed at Riksarkivet's AI-lab as an open-source package to simplify HTR"
+version = "0.3.0"
+description = "HTRflow is a tool for running HTR/OCR pipelines."
 readme = "README.md"
 license = {file = "LICENSE"}
 authors = [{email = "ai@riksarkivet.se"}]

@@ -1,8 +1,8 @@
 publiccodeYmlVersion: "0.4"
 name: HTRflow
 url: https://github.com/AI-Riksarkivet/htrflow
-softwareVersion: 0.2.4
-releaseDate: 2025-02-14
+softwareVersion: 0.3.0 
+releaseDate: 2026-12-30
 logo: https://github.com/AI-Riksarkivet/htrflow/raw/main/docs/assets/background_htrflow_2.png?raw=true
 platforms:
   - linux
@@ -17,35 +17,16 @@ softwareType: standalone/backend
 description:
   en:
     localisedName: HTRflow
-    shortDescription: HTRflow is an open source pipeline for transcription of
-      handwritten-, typed- or printed scanned texts.
+    shortDescription: HTRflow is a tool running HTR pipelines.
     longDescription: >-
-      HTRflow is an open source tool for HTR and OCR developed by the AI lab at
-      the National Archives of Sweden (Riksarkivet).
-
-
-      Key features¶
-
-      Flexibility: Customize the HTR/OCR process for different kinds of
-      materials.
-
-      Compatibility: HTRflow supports all models trained by the AI lab - and
-      more!
-
-      YAML pipelines: HTRflow YAML pipelines are easy to create, modify and
-      share.
-
-      Export: Export results as Alto XML, Page XML, plain text or JSON.
-
-      Evaluation: Compare results from different pipelines with ground truth.
-    documentation: https://ai-riksarkivet.github.io/htrflow/latest/
+      HTRflow is a tool for defining and running handwritten text recognition (HTR),
+      optical character recognition (OCR) and other document analysis pipelines. It is
+      developed by the AI lab at the National Archives of Sweden (Riksarkivet).
+    documentation: https://ai-riksarkivet.github.io/htrflow
     features:
-      - "Flexibility: Customize the HTR/OCR process for different kinds of
-        materials."
+      - "Flexibility: Customize the HTR/OCR process for different kinds of materials."
       - "Compatibility: HTRflow supports many kinds of AI-model architectures"
-      - "Export: Export results in a number of standard formats for HTR/OCR:ed
-        texts"
-      - "Evaluation: Compare results from different pipelines with ground truth."
+      - "Export: Export results in a number of standard formats for HTR/OCR:ed texts"
     screenshots:
       - https://ai-riksarkivet.github.io/htrflow/latest/assets/pipeline.png
 legal:
