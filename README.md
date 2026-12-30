@@ -4,9 +4,6 @@
     <a href="https://github.com/AI-Riksarkivet/htrflow/actions/workflows/tests.yml">
         <img alt="Tests" src="https://github.com/AI-Riksarkivet/htrflow/actions/workflows/tests.yml/badge.svg">
     </a>
-    <a href="https://github.com/AI-Riksarkivet/htrflow/actions/workflows/publish-pypi.yml">
-        <img alt="PyPI" src="https://github.com/AI-Riksarkivet/htrflow/actions/workflows/publish-pypi.yml/badge.svg">
-    </a>
 </p>
 
 # HTRflow
