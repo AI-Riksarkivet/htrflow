@@ -1,9 +1,4 @@
 <p align="center">
-  <img src="https://github.com/AI-Riksarkivet/htrflow/blob/main/docs/assets/background_htrflow_2.png?raw=true" alt="HTRFLOW Image" width=70%>
-</p>
-
-
-<p align="center">
     <img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/AI-Riksarkivet/htrflow">
     <img alt="License" src="https://img.shields.io/github/license/AI-Riksarkivet/htrflow">
     <a href="https://github.com/AI-Riksarkivet/htrflow/actions/workflows/tests.yml">
@@ -17,7 +12,8 @@
     </a>
 </p>
 
-# **HTRflow**
-HTRflow is an open source tool for  HTR and OCR.
+# HTRflow
 
-Read the documentation here 👉 [HTRflow's documentation](https://ai-riksarkivet.github.io/htrflow)
+HTRflow is a tool for running handwritten text recognition (HTR), optical character recognition (OCR) and other document analysis pipelines.
+It is developed by the National Archives of Sweden (*Riksarkivet*).
+Read more in the [documentation](https://ai-riksarkivet.github.io/htrflow).
