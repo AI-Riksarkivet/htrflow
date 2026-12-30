@@ -7,9 +7,6 @@
     <a href="https://github.com/AI-Riksarkivet/htrflow/actions/workflows/publish-pypi.yml">
         <img alt="PyPI" src="https://github.com/AI-Riksarkivet/htrflow/actions/workflows/publish-pypi.yml/badge.svg">
     </a>
-    <a href="https://github.com/AI-Riksarkivet/htrflow/actions/workflows/deploy-docs.yml">
-        <img alt="Deploy Docs" src="https://github.com/AI-Riksarkivet/htrflow/actions/workflows/deploy-docs.yml/badge.svg">
-    </a>
 </p>
 
 # HTRflow
