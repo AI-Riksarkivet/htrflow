@@ -3,7 +3,7 @@
 ## Requirements
 
 HTRflow is written in Python and is published as a [Python package](https://pypi.org/project/htrflow/).
-To run HTRflow, you need to have Python 3.10, 3.11, 3.12 or 3.13 installed.
+To run HTRflow, you need to have Python 3.10, 3.11, 3.12, 3.13 or 3.14 installed.
 It is recommended, but not required, to run HTRflow on a system with a GPU.
 
 ## Installation
